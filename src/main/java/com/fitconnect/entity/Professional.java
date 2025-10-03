@@ -1,5 +1,6 @@
 package com.fitconnect.entity;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import java.util.List;
 import java.util.Map;
@@ -36,6 +37,7 @@ public class Professional extends User {
     public String summarizedSkills; // To be populated by LLM
 
     @OneToMany(mappedBy = "professional", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @JsonManagedReference
     public List<ProfessionalDocument> documents;
 
     @ManyToMany(fetch = FetchType.LAZY)
