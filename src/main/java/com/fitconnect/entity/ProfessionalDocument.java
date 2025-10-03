@@ -24,6 +24,7 @@ public class ProfessionalDocument extends PanacheEntityBase {
 
     private String fileName;
     private String fileType; // e.g., application/pdf, image/jpeg
+    private String storagePath; // Filesystem location when stored externally
 
     @JsonIgnore
     @Lob // For large binary data
@@ -64,6 +65,14 @@ public class ProfessionalDocument extends PanacheEntityBase {
 
     public void setFileType(String fileType) {
         this.fileType = fileType;
+    }
+
+    public String getStoragePath() {
+        return storagePath;
+    }
+
+    public void setStoragePath(String storagePath) {
+        this.storagePath = storagePath;
     }
 
     public byte[] getFileContent() {
