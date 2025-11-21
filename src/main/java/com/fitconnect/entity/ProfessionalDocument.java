@@ -1,5 +1,6 @@
 package com.fitconnect.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
@@ -20,10 +21,12 @@ public class ProfessionalDocument extends PanacheEntityBase {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "professional_id", nullable = false)
+    @JsonBackReference
     private Professional professional; // Changed to private
 
     private String fileName;
     private String fileType; // e.g., application/pdf, image/jpeg
+    private String storagePath;
 
     @JsonIgnore
     @Lob // For large binary data
@@ -64,6 +67,14 @@ public class ProfessionalDocument extends PanacheEntityBase {
 
     public void setFileType(String fileType) {
         this.fileType = fileType;
+    }
+
+    public String getStoragePath() {
+        return storagePath;
+    }
+
+    public void setStoragePath(String storagePath) {
+        this.storagePath = storagePath;
     }
 
     public byte[] getFileContent() {

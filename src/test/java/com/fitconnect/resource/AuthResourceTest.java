@@ -1,13 +1,10 @@
 package com.fitconnect.resource;
 
-package com.fitconnect.resource;
-
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fitconnect.dto.LoginRequest;
 import com.fitconnect.dto.RegisterRequest;
 import com.fitconnect.entity.Professional;
 import com.fitconnect.entity.ProfessionalDocument;
-import com.fitconnect.entity.User;
 import com.fitconnect.entity.UserRole;
 import com.fitconnect.service.AuthService;
 import io.quarkus.test.junit.QuarkusTest;
@@ -23,7 +20,6 @@ import org.junit.jupiter.api.MethodOrderer.OrderAnnotation;
 
 import java.io.File;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
